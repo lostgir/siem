@@ -1,0 +1,113 @@
+
+ horodatage                      | login_tente | ip_source     | protocole | statut | code_erreur          | pays
+---------------------------------+-------------+---------------+-----------+--------+----------------------+------
+ 2026-12-01 12:12:35.000000+0000 |   l.mouline |    10.30.3.14 |       SSH | SUCCES |                 null |   MA
+ 2026-12-01 01:33:07.000000+0000 |       admin | 203.0.113.250 |       SSH | SUCCES |                 null |   KP
+ 2026-12-01 01:32:46.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:32:25.000000+0000 |        root | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:32:21.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:31:53.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:31:30.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:31:12.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+ 2026-12-01 01:31:00.000000+0000 |       admin | 203.0.113.250 |       SSH |  ECHEC | MAUVAIS_MOT_DE_PASSE |   KP
+
+(9 rows)
+
+ horodatage                      | login_tente | ip_source     | statut | user_agent
+---------------------------------+-------------+---------------+--------+----------------------
+ 2026-12-01 01:33:07.000000+0000 |       admin | 203.0.113.250 | SUCCES | python-requests/2.31
+ 2026-12-01 01:32:46.000000+0000 |       admin | 203.0.113.250 |  ECHEC | python-requests/2.31
+ 2026-12-01 01:32:25.000000+0000 |        root | 203.0.113.250 |  ECHEC |       libssh2_1.10.0
+ 2026-12-01 01:32:21.000000+0000 |       admin | 203.0.113.250 |  ECHEC |             nmap NSE
+ 2026-12-01 01:31:53.000000+0000 |       admin | 203.0.113.250 |  ECHEC |           Hydra v9.5
+ 2026-12-01 01:31:30.000000+0000 |       admin | 203.0.113.250 |  ECHEC | python-requests/2.31
+ 2026-12-01 01:31:12.000000+0000 |       admin | 203.0.113.250 |  ECHEC |             nmap NSE
+ 2026-12-01 01:31:00.000000+0000 |       admin | 203.0.113.250 |  ECHEC |       libssh2_1.10.0
+
+(8 rows)
+
+ statut | horodatage                      | serveur_id | login_tente   | protocole | code_erreur          | pays
+--------+---------------------------------+------------+---------------+-----------+----------------------+------
+  ECHEC | 2026-12-07 05:46:21.000000+0000 |  srv-rh-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:45:58.000000+0000 |  srv-rh-01 |       k.ziani |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-12-07 05:45:44.000000+0000 |  srv-rh-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:45:12.000000+0000 |  srv-rh-01 |      rh_admin |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:44:39.000000+0000 |  srv-rh-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:44:22.000000+0000 |  srv-rh-01 |       k.ziani |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:44:06.000000+0000 |  srv-rh-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-12-07 05:44:00.000000+0000 |  srv-rh-01 |       k.ziani |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:35:28.000000+0000 |  srv-fs-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-11-30 14:35:18.000000+0000 |  srv-fs-01 |   y.cherkaoui |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:34:58.000000+0000 |  srv-fs-01 |       k.ziani |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-11-30 14:34:25.000000+0000 |  srv-fs-01 |   r.bouhaddou |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:33:48.000000+0000 |  srv-fs-01 |   y.cherkaoui |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:33:26.000000+0000 |  srv-fs-01 |       k.ziani |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:33:12.000000+0000 |  srv-fs-01 | administrator |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+  ECHEC | 2026-11-30 14:32:39.000000+0000 |  srv-fs-01 |       k.ziani |       RDP |  UTILISATEUR_INCONNU |   PK
+  ECHEC | 2026-11-30 14:32:00.000000+0000 |  srv-fs-01 |   y.cherkaoui |       RDP | MAUVAIS_MOT_DE_PASSE |   PK
+
+(17 rows)
+
+ horodatage                      | serveur_id | login_tente | protocole
+---------------------------------+------------+-------------+-----------
+ 2026-12-07 05:46:32.000000+0000 |  srv-rh-01 |       admin |       RDP
+
+(1 rows)
+
+ horodatage                      | serveur_id  | ip_source      | statut | pays
+---------------------------------+-------------+----------------+--------+------
+ 2026-12-07 05:46:32.000000+0000 |   srv-rh-01 |     192.0.2.99 | SUCCES |   PK
+ 2026-12-06 20:57:49.000000+0000 |  srv-vpn-01 | 198.51.100.201 |  ECHEC |   IR
+ 2026-12-06 20:51:00.000000+0000 |  srv-vpn-01 | 198.51.100.201 |  ECHEC |   IR
+ 2026-12-06 20:48:01.000000+0000 |  srv-vpn-01 | 198.51.100.201 |  ECHEC |   IR
+ 2026-12-05 08:04:01.000000+0000 | srv-test-01 | 198.51.100.150 |  ECHEC |   DE
+ 2026-12-04 15:16:53.000000+0000 |  srv-web-02 |     192.0.2.55 |  ECHEC |   IN
+ 2026-12-04 15:16:00.000000+0000 |  srv-web-02 |     192.0.2.55 |  ECHEC |   IN
+ 2026-12-04 00:02:09.000000+0000 |   srv-ad-02 |   203.0.113.78 |  ECHEC |   CN
+ 2026-12-04 00:01:55.000000+0000 |   srv-ad-02 |   203.0.113.78 |  ECHEC |   CN
+ 2026-12-03 02:33:34.000000+0000 |   srv-db-01 |   203.0.113.88 |  ECHEC |   RU
+
+(10 rows)
+
+ jour       | total | echecs
+------------+-------+--------
+ 2026-12-07 |     8 |      8
+ 2026-12-04 |     6 |      0
+ 2026-12-03 |     3 |      0
+ 2026-12-02 |     1 |      0
+ 2026-12-01 |     9 |      7
+
+(5 rows)
+
+ heure | echecs
+-------+--------
+     6 |      8
+
+(1 rows)
+
+ score  | horodatage                      | serveur_id | ip_source     | login_tente | statut
+--------+---------------------------------+------------+---------------+-------------+--------
+ 0.6449 | 2026-12-01 12:05:35.000000+0000 | srv-crm-01 |    192.0.2.77 |  commercial |  ECHEC
+ 0.6363 | 2026-12-01 12:04:10.000000+0000 | srv-crm-01 |    192.0.2.77 |  commercial |  ECHEC
+ 0.6347 | 2026-12-01 12:05:21.000000+0000 | srv-crm-01 |    192.0.2.77 |    d.benali |  ECHEC
+ 0.6219 | 2026-12-01 01:33:07.000000+0000 | srv-web-01 | 203.0.113.250 |       admin | SUCCES
+ 0.6205 | 2026-12-01 12:05:34.000000+0000 | srv-crm-01 |    192.0.2.77 |       admin |  ECHEC
+ 0.6176 | 2026-12-01 12:05:12.000000+0000 | srv-crm-01 |    192.0.2.77 |  commercial |  ECHEC
+ 0.6168 | 2026-12-01 12:05:01.000000+0000 | srv-crm-01 |    192.0.2.77 |       admin |  ECHEC
+ 0.6099 | 2026-12-01 01:04:00.000000+0000 |  srv-db-01 |    10.10.7.72 |  svc_backup | SUCCES
+ 0.6014 | 2026-12-01 12:04:23.000000+0000 | srv-crm-01 |    192.0.2.77 |    s.bennis |  ECHEC
+ 0.5959 | 2026-12-01 12:05:14.000000+0000 | srv-crm-01 |    192.0.2.77 |    s.bennis |  ECHEC
+
+(10 rows)
+
+ nb_suspects
+-------------
+          12
+
+(1 rows)
+
+ horodatage                      | login_tente | ip_source     | statut
+---------------------------------+-------------+---------------+--------
+ 2026-12-07 09:05:00.000000+0000 |        root | 198.51.100.67 |  ECHEC
+
+(1 rows)

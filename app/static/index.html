@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini SIEM - Surveillance des connexions</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Écran de connexion -->
+  <section id="ecran-connexion" class="connexion">
+    <form id="form-connexion" class="carte carte-connexion" autocomplete="off">
+      <div class="logo">🛡️ Mini SIEM</div>
+      <p class="sous-titre">Analyse des journaux de connexion</p>
+      <label>Identifiant<input name="login" required maxlength="30" autofocus></label>
+      <label>Mot de passe<input name="motDePasse" type="password" required maxlength="72"></label>
+      <button type="submit" class="btn btn-primaire">Se connecter</button>
+      <p id="erreur-connexion" class="erreur" role="alert"></p>
+      <p class="aide">Démo : <code>admin / Admin@2026</code> ou <code>analyste / Analyste@2026</code></p>
+    </form>
+  </section>
+
+  <!-- Application -->
+  <div id="application" class="masque">
+    <aside class="menu">
+      <div class="logo">🛡️ Mini SIEM</div>
+      <nav id="nav">
+        <a href="#tableau-de-bord" data-page="tableau-de-bord">Tableau de bord</a>
+        <a href="#alertes" data-page="alertes">Alertes</a>
+        <a href="#logs" data-page="logs">Recherche de logs</a>
+        <a href="#ips" data-page="ips">IP suspectes</a>
+        <a href="#serveurs" data-page="serveurs">Serveurs</a>
+        <a href="#regles" data-page="regles">Règles de détection</a>
+        <a href="#ia" data-page="ia">Module IA</a>
+        <a href="#utilisateurs" data-page="utilisateurs" class="admin-seul">Utilisateurs</a>
+        <a href="#journal" data-page="journal" class="admin-seul">Journal des accès</a>
+      </nav>
+      <div class="profil">
+        <div id="profil-nom"></div>
+        <span id="profil-role" class="badge"></span>
+        <button id="btn-deconnexion" class="btn btn-lien">Se déconnecter</button>
+      </div>
+    </aside>
+    <main id="contenu" tabindex="-1"></main>
+  </div>
+
+  <div id="panneau" class="panneau masque" role="dialog" aria-modal="true">
+    <div class="panneau-contenu">
+      <button class="fermer" id="fermer-panneau" aria-label="Fermer">×</button>
+      <div id="panneau-corps"></div>
+    </div>
+  </div>
+  <div id="infobulle" class="infobulle masque" role="tooltip"></div>
+  <div id="notification" class="notification masque" role="status"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+# Mini SIEM - environnement complet
+# Lancement : docker compose up -d
+#  - siem-mongo     : MongoDB 7 (base principale)          -> localhost:27017
+#  - siem-cassandra : Cassandra 4.1 (logs de connexion)    -> localhost:9042
+#  - siem-app       : API FastAPI + interface web + IA     -> http://localhost:8000
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: siem-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: RootSiem2026!
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongodb:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "root", "-p", "RootSiem2026!", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  cassandra:
+    image: cassandra:4.1
+    container_name: siem-cassandra
+    restart: unless-stopped
+    environment:
+      CASSANDRA_CLUSTER_NAME: siem-cluster
+      CASSANDRA_DC: dc1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      MAX_HEAP_SIZE: 1G
+      HEAP_NEWSIZE: 256M
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./cassandra:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  app:
+    build: ./app
+    container_name: siem-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      cassandra:
+        condition: service_healthy
+    environment:
+      # L'application se connecte avec un compte MongoDB à privilèges réduits (créé par donnees_test.js)
+      MONGO_URI: mongodb://siem_app:AppSiem2026!@mongo:27017/siem?authSource=siem
+      CASSANDRA_HOSTS: cassandra
+      CASSANDRA_KEYSPACE: siem_logs
+      JWT_SECRET: change-moi-en-production-7f3a9c1e5b
+      JWT_DUREE_MINUTES: "60"
+    ports:
+      - "8000:8000"
+
+volumes:
+  mongo_data:
+  cassandra_data:

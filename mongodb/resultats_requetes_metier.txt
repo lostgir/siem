@@ -1,0 +1,1003 @@
+
+==============================================================================
+R1 [CRUD - insertOne] UC « Traiter une alerte » : le moteur de détection crée une nouvelle alerte de force brute SSH sur srv-web-01.
+==============================================================================
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b16a0c4afea57713e481153')
+}
+
+==============================================================================
+R2 [CRUD - insertMany] UC « S'authentifier » : la plateforme enregistre en une fois plusieurs entrées du journal des accès.
+==============================================================================
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16a0c4afea57713e481154'),
+    '1': ObjectId('6b16a0c4afea57713e481155'),
+    '2': ObjectId('6b16a0c4afea57713e481156')
+  }
+}
+
+==============================================================================
+R3 [CRUD - updateOne ($set, $push, $inc)] UC « Traiter une alerte » : l'analyste Nadia prend en charge la nouvelle alerte (statut, affectation, historique).
+==============================================================================
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+==============================================================================
+R4 [CRUD - updateMany] UC « Gérer les IP suspectes » : bloquer toutes les IP non bloquées dont le score de réputation dépasse 75.
+==============================================================================
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+==============================================================================
+R5 [CRUD - deleteOne] UC « Gérer les IP suspectes » : l'administrateur supprime une IP suspecte dont la date d'expiration est dépassée.
+==============================================================================
+[
+  {
+    adresseIP: '198.51.100.88',
+    motif: 'Scanner de vulnérabilités (Shodan)',
+    dateExpiration: ISODate('2026-11-29T23:00:00.000Z')
+  }
+]
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+==============================================================================
+R6 [Recherche - $in, $ne, tri, limite, projection] UC « Consulter les alertes » : les 10 alertes CRITIQUES ou HAUTES non clôturées, les plus récentes d'abord.
+==============================================================================
+[
+  {
+    titre: 'Force brute SSH depuis 198.51.100.67 sur srv-web-01',
+    dateCreation: ISODate('2026-12-07T09:00:00.000Z'),
+    severite: 'HAUTE',
+    statut: 'EN_COURS',
+    scoreRisque: 76
+  },
+  {
+    titre: 'Force brute RDP depuis 192.0.2.99 sur srv-rh-01',
+    dateCreation: ISODate('2026-12-07T05:48:32.000Z'),
+    severite: 'CRITIQUE',
+    statut: 'NOUVELLE',
+    scoreRisque: 100
+  },
+  {
+    titre: 'Force brute SSH depuis 203.0.113.160 sur srv-web-01',
+    dateCreation: ISODate('2026-12-07T00:11:17.000Z'),
+    severite: 'HAUTE',
+    statut: 'NOUVELLE',
+    scoreRisque: 75
+  },
+  {
+    titre: 'Force brute VPN depuis 198.51.100.201 sur srv-vpn-01',
+    dateCreation: ISODate('2026-12-06T21:01:49.000Z'),
+    severite: 'HAUTE',
+    statut: 'NOUVELLE',
+    scoreRisque: 76
+  },
+  {
+    titre: 'Attaque sur compte privilégié depuis 198.51.100.33 sur srv-db-02',
+    dateCreation: ISODate('2026-12-06T02:27:36.000Z'),
+    severite: 'CRITIQUE',
+    statut: 'EN_COURS',
+    scoreRisque: 96
+  },
+  {
+    titre: 'Force brute SSH depuis 198.51.100.150 sur srv-test-01',
+    dateCreation: ISODate('2026-12-05T08:08:13.000Z'),
+    severite: 'HAUTE',
+    statut: 'EN_COURS',
+    scoreRisque: 77
+  },
+  {
+    titre: "Échecs d'authentification web depuis 192.0.2.55 sur srv-web-02",
+    dateCreation: ISODate('2026-12-04T15:19:00.000Z'),
+    severite: 'HAUTE',
+    statut: 'EN_COURS',
+    scoreRisque: 76
+  },
+  {
+    titre: 'Connexion réussie depuis une IP en liste noire (192.0.2.18) sur srv-mail-01',
+    dateCreation: ISODate('2026-12-02T19:23:43.000Z'),
+    severite: 'CRITIQUE',
+    statut: 'EN_COURS',
+    scoreRisque: 100
+  }
+]
+
+==============================================================================
+R7 [Recherche - $or, $and, $gte] UC « Gérer les IP suspectes » : IP très dangereuses (score >= 85) OU signalées par l'IA et encore actives.
+==============================================================================
+[
+  {
+    adresseIP: '203.0.113.250',
+    scoreReputation: 99,
+    pays: 'KP',
+    origine: 'LISTE_NOIRE',
+    bloquee: true
+  },
+  {
+    adresseIP: '203.0.113.45',
+    scoreReputation: 95,
+    pays: 'RU',
+    origine: 'LISTE_NOIRE',
+    bloquee: true
+  },
+  {
+    adresseIP: '203.0.113.88',
+    scoreReputation: 93,
+    pays: 'RU',
+    origine: 'IA',
+    bloquee: true
+  },
+  {
+    adresseIP: '192.0.2.77',
+    scoreReputation: 91,
+    pays: 'CN',
+    origine: 'LISTE_NOIRE',
+    bloquee: true
+  },
+  {
+    adresseIP: '203.0.113.78',
+    scoreReputation: 88,
+    pays: 'CN',
+    origine: 'LISTE_NOIRE',
+    bloquee: true
+  },
+  {
+    adresseIP: '198.51.100.33',
+    scoreReputation: 87,
+    pays: 'CN',
+    origine: 'LISTE_NOIRE',
+    bloquee: true
+  },
+  {
+    adresseIP: '198.51.100.201',
+    scoreReputation: 85,
+    pays: 'IR',
+    origine: 'IA',
+    bloquee: true
+  },
+  {
+    adresseIP: '198.51.100.23',
+    scoreReputation: 82,
+    pays: 'BR',
+    origine: 'IA',
+    bloquee: true
+  },
+  {
+    adresseIP: '192.0.2.99',
+    scoreReputation: 73,
+    pays: 'PK',
+    origine: 'IA',
+    bloquee: true
+  },
+  {
+    adresseIP: '203.0.113.199',
+    scoreReputation: 58,
+    pays: 'UA',
+    origine: 'IA',
+    bloquee: false
+  },
+  {
+    adresseIP: '192.0.2.200',
+    scoreReputation: 45,
+    pays: 'FR',
+    origine: 'IA',
+    bloquee: false
+  }
+]
+
+==============================================================================
+R8 [Recherche - filtres combinés + projection] UC « Gérer les serveurs » : serveurs de PRODUCTION de criticité CRITIQUE, triés par nom.
+==============================================================================
+[
+  {
+    nomHote: 'srv-ad-01',
+    adresseIP: '10.10.4.41',
+    systemeExploitation: 'Windows Server 2022',
+    localisation: 'Datacenter Rabat'
+  },
+  {
+    nomHote: 'srv-db-01',
+    adresseIP: '10.10.2.21',
+    systemeExploitation: 'Debian 12',
+    localisation: 'Datacenter Casablanca'
+  },
+  {
+    nomHote: 'srv-vpn-01',
+    adresseIP: '10.10.0.5',
+    systemeExploitation: 'pfSense 2.7',
+    localisation: 'Datacenter Casablanca'
+  },
+  {
+    nomHote: 'srv-web-01',
+    adresseIP: '10.10.1.11',
+    systemeExploitation: 'Ubuntu Server 22.04',
+    localisation: 'Datacenter Rabat'
+  },
+  {
+    nomHote: 'srv-web-02',
+    adresseIP: '10.10.1.12',
+    systemeExploitation: 'Ubuntu Server 22.04',
+    localisation: 'Datacenter Casablanca'
+  }
+]
+
+==============================================================================
+R9 [Recherche - $gte, $exists, tri multiple] UC « Affecter une alerte » : analystes actifs de niveau 2 ou 3, par niveau décroissant (sans le hachage du mot de passe).
+==============================================================================
+[
+  {
+    login: 'g.bouzidi',
+    nom: 'Bouzidi',
+    prenom: 'Ghita',
+    niveau: 3,
+    specialite: 'Réseau'
+  },
+  {
+    login: 'o.chraibi',
+    nom: 'Chraibi',
+    prenom: 'Omar',
+    niveau: 3,
+    specialite: 'Forensique'
+  },
+  {
+    login: 'r.kettani',
+    nom: 'Kettani',
+    prenom: 'Rachid',
+    niveau: 3,
+    specialite: 'Systèmes Linux'
+  },
+  {
+    login: 'a.berrada',
+    nom: 'Berrada',
+    prenom: 'Amine',
+    niveau: 2,
+    specialite: 'Systèmes Windows'
+  },
+  {
+    login: 'analyste',
+    nom: 'Bennani',
+    prenom: 'Nadia',
+    niveau: 2,
+    specialite: 'Réseau'
+  },
+  {
+    login: 'b.mansouri',
+    nom: 'Mansouri',
+    prenom: 'Badr',
+    niveau: 2,
+    specialite: 'Systèmes Windows'
+  },
+  {
+    login: 'l.squalli',
+    nom: 'Squalli',
+    prenom: 'Leila',
+    niveau: 2,
+    specialite: 'Web'
+  },
+  {
+    login: 'n.hajji',
+    nom: 'Hajji',
+    prenom: 'Nabil',
+    niveau: 2,
+    specialite: 'Systèmes Linux'
+  },
+  {
+    login: 'z.sebti',
+    nom: 'Sebti',
+    prenom: 'Zineb',
+    niveau: 2,
+    specialite: 'Forensique'
+  }
+]
+
+==============================================================================
+R10 [Imbriqués - $elemMatch] UC « Gérer les serveurs » : serveurs exposant un service SSH sur le port standard 22 avec une version OpenSSH < 9.
+==============================================================================
+[
+  {
+    nomHote: 'srv-web-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-web-02',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-db-02',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.7p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-erp-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-crm-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.2p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-git-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-ci-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-ftp-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.4p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  },
+  {
+    nomHote: 'srv-preprod-01',
+    applications: [
+      {
+        nom: 'OpenSSH',
+        type: 'SSH',
+        version: '8.9p1',
+        port: 22,
+        actif: true
+      }
+    ]
+  }
+]
+
+==============================================================================
+R11 [Imbriqués - mise à jour dans un tableau (opérateur positionnel $)] UC « Gérer les serveurs » : après correctif, mettre à jour la version d'OpenSSH de srv-web-01.
+==============================================================================
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  nomHote: 'srv-web-01',
+  applications: [
+    {
+      nom: 'Site e-commerce',
+      type: 'WEB',
+      version: 'nginx 1.24',
+      port: 443,
+      actif: true
+    },
+    {
+      nom: 'OpenSSH',
+      type: 'SSH',
+      version: '9.6p1',
+      port: 22,
+      actif: true,
+      dateMiseAJour: ISODate('2026-12-07T09:00:00.000Z')
+    }
+  ]
+}
+
+==============================================================================
+R12 [Imbriqués - $elemMatch sur l'historique + $size] UC « Superviser les analystes » : alertes classées FAUX_POSITIF par un analyste, avec le nombre d'étapes de suivi.
+==============================================================================
+[
+  {
+    titre: 'Force brute SSH depuis 10.30.1.40 sur srv-erp-01',
+    nbSuivis: 3,
+    cloturePar: 's.naciri',
+    justification: "Astreinte de l'équipe système, connexion légitime confirmée par téléphone."
+  },
+  {
+    titre: 'Force brute RDP depuis 10.30.1.31 sur srv-rh-01',
+    nbSuivis: 3,
+    cloturePar: 'z.sebti',
+    justification: "L'utilisateur a confirmé avoir oublié son nouveau mot de passe : faux positif."
+  },
+  {
+    titre: 'Connexion hors horaires : n.elamrani sur srv-db-01',
+    nbSuivis: 3,
+    cloturePar: 'b.mansouri',
+    justification: "Astreinte de l'équipe système, connexion légitime confirmée par téléphone."
+  },
+  {
+    titre: 'Activité le week-end sur serveur critique : r.bouhaddou sur srv-ad-01',
+    nbSuivis: 3,
+    cloturePar: 'i.fassi',
+    justification: 'Intervention planifiée validée par le responsable (ticket de changement) : faux positif.'
+  },
+  {
+    titre: "Échecs d'authentification web depuis 10.30.2.18 sur srv-git-01",
+    nbSuivis: 3,
+    cloturePar: 'a.berrada',
+    justification: "L'utilisateur a confirmé avoir oublié son nouveau mot de passe : faux positif."
+  }
+]
+
+==============================================================================
+R13 [Relations - $lookup alertes -> serveurs, utilisateurs] UC « Consulter une alerte » : alertes en cours avec le détail du serveur et de l'analyste affecté.
+==============================================================================
+[
+  {
+    titre: 'Connexion réussie depuis une IP en liste noire (192.0.2.18) sur srv-mail-01',
+    severite: 'CRITIQUE',
+    serveur: {
+      nomHote: 'srv-mail-01',
+      environnement: 'PRODUCTION',
+      criticite: 'HAUTE'
+    },
+    analyste: {
+      login: 'r.kettani',
+      niveau: 3,
+      specialite: 'Systèmes Linux'
+    }
+  },
+  {
+    titre: 'Attaque sur compte privilégié depuis 198.51.100.33 sur srv-db-02',
+    severite: 'CRITIQUE',
+    serveur: {
+      nomHote: 'srv-db-02',
+      environnement: 'PRODUCTION',
+      criticite: 'HAUTE'
+    },
+    analyste: {
+      login: 'l.squalli',
+      niveau: 2,
+      specialite: 'Web'
+    }
+  },
+  {
+    titre: "Échecs d'authentification web depuis 192.0.2.55 sur srv-web-02",
+    severite: 'HAUTE',
+    serveur: {
+      nomHote: 'srv-web-02',
+      environnement: 'PRODUCTION',
+      criticite: 'CRITIQUE'
+    },
+    analyste: {
+      login: 'o.chraibi',
+      niveau: 3,
+      specialite: 'Forensique'
+    }
+  },
+  {
+    titre: 'Force brute SSH depuis 198.51.100.150 sur srv-test-01',
+    severite: 'HAUTE',
+    serveur: {
+      nomHote: 'srv-test-01',
+      environnement: 'TEST',
+      criticite: 'FAIBLE'
+    },
+    analyste: {
+      login: 'c.benkirane',
+      niveau: 1,
+      specialite: 'Web'
+    }
+  },
+  {
+    titre: 'Force brute SSH depuis 198.51.100.67 sur srv-web-01',
+    severite: 'HAUTE',
+    serveur: {
+      nomHote: 'srv-web-01',
+      environnement: 'PRODUCTION',
+      criticite: 'CRITIQUE'
+    },
+    analyste: {
+      login: 'analyste',
+      niveau: 2,
+      specialite: 'Réseau'
+    }
+  }
+]
+
+==============================================================================
+R14 [Relations - $lookup avec pipeline (règles -> alertes, modèles IA)] UC « Gérer les règles » : pour chaque règle active, nombre d'alertes produites et modèle d'IA utilisé.
+==============================================================================
+[
+  {
+    code: 'R01',
+    nom: 'Force brute SSH',
+    type: 'SEUIL_ECHECS',
+    nbAlertes: 8,
+    fauxPositifs: 1
+  },
+  {
+    code: 'R09',
+    nom: "Anomalie détectée par l'IA",
+    type: 'ANOMALIE_IA',
+    nbAlertes: 6,
+    fauxPositifs: 0,
+    modele: 'IF-v2'
+  },
+  {
+    code: 'R02',
+    nom: 'Force brute RDP',
+    type: 'SEUIL_ECHECS',
+    nbAlertes: 5,
+    fauxPositifs: 1
+  },
+  {
+    code: 'R03',
+    nom: "Échecs d'authentification web",
+    type: 'SEUIL_ECHECS',
+    nbAlertes: 4,
+    fauxPositifs: 1
+  },
+  {
+    code: 'R04',
+    nom: 'Attaque sur compte privilégié',
+    type: 'SEUIL_ECHECS',
+    nbAlertes: 4,
+    fauxPositifs: 0
+  },
+  {
+    code: 'R05',
+    nom: 'Connexion hors horaires',
+    type: 'HORAIRE_INHABITUEL',
+    nbAlertes: 4,
+    fauxPositifs: 1
+  },
+  {
+    code: 'R07',
+    nom: 'Tentative depuis une IP en liste noire',
+    type: 'IP_LISTE_NOIRE',
+    nbAlertes: 2,
+    fauxPositifs: 0
+  },
+  {
+    code: 'R11',
+    nom: 'Force brute VPN',
+    type: 'SEUIL_ECHECS',
+    nbAlertes: 2,
+    fauxPositifs: 0
+  },
+  {
+    code: 'R06',
+    nom: 'Activité le week-end sur serveur critique',
+    type: 'HORAIRE_INHABITUEL',
+    nbAlertes: 1,
+    fauxPositifs: 1
+  },
+  {
+    code: 'R08',
+    nom: 'Connexion réussie depuis une IP en liste noire',
+    type: 'IP_LISTE_NOIRE',
+    nbAlertes: 1,
+    fauxPositifs: 0
+  },
+  {
+    code: 'R10',
+    nom: "Anomalie forte détectée par l'IA",
+    type: 'ANOMALIE_IA',
+    nbAlertes: 0,
+    fauxPositifs: 0,
+    modele: 'IF-v2'
+  }
+]
+
+==============================================================================
+R15 [Agrégation - $group, $sort] UC « Consulter le tableau de bord » : répartition des alertes par sévérité et par statut.
+==============================================================================
+[
+  {
+    _id: 'CRITIQUE',
+    total: 6,
+    parStatut: [
+      {
+        statut: 'EN_COURS',
+        nb: 2
+      },
+      {
+        statut: 'RESOLUE',
+        nb: 3
+      },
+      {
+        statut: 'NOUVELLE',
+        nb: 1
+      }
+    ],
+    risqueMoyen: 98.2
+  },
+  {
+    _id: 'HAUTE',
+    total: 18,
+    parStatut: [
+      {
+        statut: 'EN_COURS',
+        nb: 3
+      },
+      {
+        statut: 'RESOLUE',
+        nb: 11
+      },
+      {
+        statut: 'FAUX_POSITIF',
+        nb: 2
+      },
+      {
+        statut: 'NOUVELLE',
+        nb: 2
+      }
+    ],
+    risqueMoyen: 68.4
+  },
+  {
+    _id: 'MOYENNE',
+    total: 12,
+    parStatut: [
+      {
+        statut: 'RESOLUE',
+        nb: 10
+      },
+      {
+        statut: 'FAUX_POSITIF',
+        nb: 2
+      }
+    ],
+    risqueMoyen: 53.1
+  },
+  {
+    _id: 'FAIBLE',
+    total: 1,
+    parStatut: [
+      {
+        statut: 'FAUX_POSITIF',
+        nb: 1
+      }
+    ],
+    risqueMoyen: 38
+  }
+]
+
+==============================================================================
+R16 [Agrégation - $unwind, $group, $project] UC « Consulter le tableau de bord » : top 5 des IP sources les plus présentes dans les preuves des 7 derniers jours.
+==============================================================================
+[
+  {
+    evenements: 18,
+    echecs: 17,
+    serveurs: [
+      'srv-fs-01',
+      'srv-rh-01'
+    ],
+    scoreIAMax: 0.6596,
+    ip: '192.0.2.99'
+  },
+  {
+    evenements: 12,
+    echecs: 12,
+    serveurs: [
+      'srv-crm-01'
+    ],
+    scoreIAMax: 0.6449,
+    ip: '192.0.2.77'
+  },
+  {
+    evenements: 12,
+    echecs: 11,
+    serveurs: [
+      'srv-git-01'
+    ],
+    scoreIAMax: 0.6584,
+    ip: '10.30.2.18'
+  },
+  {
+    evenements: 11,
+    echecs: 11,
+    serveurs: [
+      'srv-web-02'
+    ],
+    scoreIAMax: 0.6576,
+    ip: '192.0.2.55'
+  },
+  {
+    evenements: 9,
+    echecs: 9,
+    serveurs: [
+      'srv-ad-02'
+    ],
+    scoreIAMax: 0.628,
+    ip: '203.0.113.78'
+  }
+]
+
+==============================================================================
+R17 [Agrégation - temps moyen de résolution (MTTR)] UC « Superviser les analystes » : temps moyen de traitement (en heures) et nombre d'alertes clôturées par analyste.
+==============================================================================
+[
+  {
+    alertesCloturees: 3,
+    analyste: 'a.berrada',
+    mttrHeures: 4.2
+  },
+  {
+    alertesCloturees: 3,
+    analyste: 'analyste',
+    mttrHeures: 4.3
+  },
+  {
+    alertesCloturees: 3,
+    analyste: 's.naciri',
+    mttrHeures: 5.7
+  },
+  {
+    alertesCloturees: 2,
+    analyste: 'o.chraibi',
+    mttrHeures: 4
+  },
+  {
+    alertesCloturees: 2,
+    analyste: 'i.fassi',
+    mttrHeures: 5.4
+  },
+  {
+    alertesCloturees: 2,
+    analyste: 'c.benkirane',
+    mttrHeures: 6.1
+  },
+  {
+    alertesCloturees: 2,
+    analyste: 'f.zahraoui',
+    mttrHeures: 6.1
+  },
+  {
+    alertesCloturees: 2,
+    analyste: 'y.amrani',
+    mttrHeures: 7.8
+  }
+]
+
+==============================================================================
+R18 [Agrégation - série temporelle ($dateToString)] UC « Consulter le tableau de bord » : nombre d'alertes par jour sur les 7 derniers jours, dont critiques.
+==============================================================================
+[
+  {
+    total: 2,
+    critiques: 0,
+    jour: '2026-11-30'
+  },
+  {
+    total: 2,
+    critiques: 1,
+    jour: '2026-12-01'
+  },
+  {
+    total: 3,
+    critiques: 1,
+    jour: '2026-12-02'
+  },
+  {
+    total: 2,
+    critiques: 1,
+    jour: '2026-12-03'
+  },
+  {
+    total: 2,
+    critiques: 0,
+    jour: '2026-12-04'
+  },
+  {
+    total: 2,
+    critiques: 0,
+    jour: '2026-12-05'
+  },
+  {
+    total: 2,
+    critiques: 1,
+    jour: '2026-12-06'
+  },
+  {
+    total: 3,
+    critiques: 1,
+    jour: '2026-12-07'
+  }
+]
+
+==============================================================================
+R19 [Performance - createIndex + explain()] Requête la plus fréquente du tableau de bord : alertes NOUVELLES de sévérité HAUTE triées par date.
+==============================================================================
+--- AVANT index ---
+{
+  plan: 'SORT <- COLLSCAN',
+  documentsRenvoyes: 2,
+  documentsExamines: 37,
+  clesIndexExaminees: 0,
+  tempsMs: 0
+}
+--- APRÈS index { statut: 1, severite: 1, dateCreation: -1 } ---
+{
+  plan: 'FETCH <- IXSCAN(ix_statut_severite_date)',
+  documentsRenvoyes: 2,
+  documentsExamines: 2,
+  clesIndexExaminees: 2,
+  tempsMs: 0
+}
+
+==============================================================================
+R20 [Sécurité - historique des connexions] UC « Consulter le journal des accès » : connexions échouées à la plateforme sur les 7 derniers jours, par compte.
+==============================================================================
+[
+  {
+    echecs: 5,
+    ips: [
+      '10.40.0.29'
+    ],
+    dernier: ISODate('2026-12-05T06:44:00.000Z'),
+    login: 'w.raji'
+  },
+  {
+    echecs: 2,
+    ips: [
+      '10.30.9.66'
+    ],
+    dernier: ISODate('2026-12-07T09:02:00.000Z'),
+    login: 'inconnu'
+  },
+  {
+    echecs: 1,
+    ips: [
+      '10.40.0.21'
+    ],
+    dernier: ISODate('2026-12-04T07:17:00.000Z'),
+    login: 'y.amrani'
+  },
+  {
+    echecs: 1,
+    ips: [
+      '10.40.0.13'
+    ],
+    dernier: ISODate('2026-12-01T07:45:00.000Z'),
+    login: 'm.tazi'
+  },
+  {
+    echecs: 1,
+    ips: [
+      '10.40.0.24'
+    ],
+    dernier: ISODate('2026-12-01T07:35:00.000Z'),
+    login: 'g.bouzidi'
+  },
+  {
+    echecs: 1,
+    ips: [
+      '10.40.0.25'
+    ],
+    dernier: ISODate('2026-12-01T07:06:00.000Z'),
+    login: 'n.hajji'
+  },
+  {
+    echecs: 1,
+    ips: [
+      '10.40.0.17'
+    ],
+    dernier: ISODate('2026-12-07T07:41:00.000Z'),
+    login: 'a.berrada'
+  }
+]
+
+==============================================================================
+R21 [Sécurité - droits selon le rôle] UC « S'authentifier » : comptes verrouillés ou désactivés, et tentatives d'accès refusées par contrôle des rôles.
+==============================================================================
+[
+  {
+    login: 'w.raji',
+    role: 'ANALYSTE',
+    actif: false,
+    tentativesEchouees: 5,
+    derniereConnexion: ISODate('2026-12-03T12:00:00.000Z')
+  },
+  {
+    login: 'j.filali',
+    role: 'ANALYSTE',
+    actif: false,
+    tentativesEchouees: 0,
+    derniereConnexion: ISODate('2026-10-15T16:30:00.000Z')
+  }
+]
+[
+  {
+    login: 'l.squalli',
+    role: 'ANALYSTE',
+    horodatage: ISODate('2026-12-04T13:02:00.000Z'),
+    ressource: '/api/regles',
+    methode: 'POST',
+    details: 'Rôle ANALYSTE insuffisant (ADMIN requis)'
+  },
+  {
+    login: 'a.berrada',
+    role: 'ANALYSTE',
+    horodatage: ISODate('2026-12-02T09:15:00.000Z'),
+    ressource: '/api/utilisateurs',
+    methode: 'GET',
+    details: 'Rôle ANALYSTE insuffisant (ADMIN requis)'
+  }
+]
+
+==============================================================================
+R22 [Sécurité - validation de schéma et protection contre l'injection] Le SGBD refuse un document invalide (mot de passe en clair, rôle inconnu) ; une valeur contenant un opérateur est traitée comme une simple chaîne.
+==============================================================================
+Insertion refusée par le validateur $jsonSchema : properties ["motDePasseHash","role"]
+Comptes trouvés avec { login: { $eq: saisie } } : 0
+(sans $eq, la même saisie aurait renvoyé : 22 comptes -> c'est pourquoi l'API valide les types)
+
+Fin du script : 22 requêtes exécutées sans erreur.

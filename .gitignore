@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Modèles IA entraînés localement (régénérés par l'application)
+app/modeles/
+
+.env
+*.log
+
+.vscode/
+.idea/
